@@ -10,22 +10,13 @@ Resources:
          Value: production
        - Key: Name
          Value: LilyVPC
-  PublicSubnet1:
+  PrivateSubnet1:
     Type: AWS::EC2::Subnet
     Properties:
       VpcId: !Ref LilyVPC
-      CidrBlock: 10.0.1.0/24
+      CidrBlock: 10.10.1.0/24
       AvailabilityZone: !Select [0, !GetAZs '']
       Tags:
         - Key: Name
           Value: production-subnet-a
 
-  PrivateSubnet1:
-    Type: AWS::EC2::Subnet
-    Properties:
-      VpcId: !Ref LilyVPC
-      CidrBlock: 10.0.2.0/24
-      AvailabilityZone: !Select [1, !GetAZs '']
-      Tags:
-        - Key: Name
-          Value: production-subnet-b
